@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LMSDoors — One Platform for Exams, Admissions & Learning</title>
+  <meta name="description" content="LMSDoors is the ultimate EdTech platform for JEE, NEET, DASA, CIWG, NRI, AP, and SAT students. Study notes, flashcards, mock tests, college predictor, and more." />
+  <meta property="og:title" content="LMSDoors — Exams, Admissions & Learning Platform">
+  <meta property="og:description" content="AI-powered platform for JEE, NEET, DASA, CIWG exam preparation and college admissions">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lmsdoors.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LMSDoors — Exams, Admissions & Learning Platform">
+  <link rel="canonical" href="https://lmsdoors.com">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235B4CFF'/%3E%3Ctext x='16' y='22' font-size='18' fill='white' text-anchor='middle' font-family='Arial' font-weight='bold'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.27/dist/lenis.min.js"></script>
+  <link rel="stylesheet" href="src/styles/design-system.css?v=8.1.0" />
+  <link rel="stylesheet" href="src/styles/components.css?v=8.1.0" />
+  <link rel="stylesheet" href="src/styles/layout.css?v=8.1.0" />
+  <link rel="stylesheet" href="src/styles/animations.css?v=8.1.0" />
+  <link rel="stylesheet" href="src/styles/pages.css?v=8.1.0" />
+  <link rel="stylesheet" href="src/styles/gamification.css?v=8.1.0" />
+  <link rel="stylesheet" href="src/styles/v2.css?v=8.1.0" />
+  <style>
+    html.lenis {
+      height: auto;
+    }
+    .lenis-smooth {
+      scroll-behavior: auto !important;
+    }
+    .lenis-smooth [data-lenis-prevent] {
+      overflow: clip;
+    }
+  </style>
+  <script>
+    window.addEventListener('error', function(e) {
+      document.body.innerHTML = '<div style="padding:20px;color:red;background:black;z-index:999999;position:fixed;top:0;left:0;width:100%;height:100%"><h3>Global JS Error</h3><p>' + e.message + '</p><pre>' + (e.error ? e.error.stack : '') + '</pre></div>';
+    });
+    window.addEventListener('unhandledrejection', function(e) {
+      document.body.innerHTML = '<div style="padding:20px;color:red;background:black;z-index:999999;position:fixed;top:0;left:0;width:100%;height:100%"><h3>Unhandled Promise Rejection</h3><p>' + e.reason + '</p></div>';
+    });
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "LMSDoors",
+    "description": "AI-powered education platform for JEE, NEET, DASA, CIWG exam preparation and college admissions",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+  }
+  </script>
+</head>
+<body>
+  <a href="#pageContent" class="skip-link">Skip to main content</a>
+  <!-- App Shell -->
+  <div id="app" class="app-shell">
+    <!-- Sidebar Overlay (mobile) -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <a href="#/" class="sidebar-logo">
+          <div class="logo-icon">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <rect width="32" height="32" rx="8" fill="#5B4CFF"/>
+              <text x="16" y="22" font-size="18" fill="white" text-anchor="middle" font-family="Inter, Arial" font-weight="bold">L</text>
+            </svg>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-text">LMSDoors</span>
+            <span class="logo-tagline">Your Dream. Our Guidance.</span>
+          </div>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav" aria-label="Main Navigation">
+        <!-- Navigation items will be injected by JS -->
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-premium-card">
+          <div class="premium-icon">👑</div>
+          <div class="premium-label">Go Premium</div>
+          <p class="premium-desc">Unlock all premium features and boost your preparation.</p>
+          <a href="#/membership" class="premium-btn">Upgrade Now →</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+      <!-- Header -->
+      <header class="main-header" id="mainHeader">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <i data-lucide="menu" width="20" height="20"></i>
+          </button>
+          <div class="global-search" id="globalSearch">
+            <i data-lucide="search" width="16" height="16"></i>
+            <input type="text" placeholder="Search for notes, cutoffs, questions..." id="searchInput" aria-label="Search LMSDoors" />
+          </div>
+        <div class="header-right" style="display:flex;align-items:center">
+          <!-- Role Switcher -->
+          <div style="position:relative;margin-right:8px">
+            <select id="roleSelector" class="role-selector-pill" style="border:none;outline:none;appearance:none;padding-right:24px" aria-label="Switch user role">
+              <option value="student">🎓 Student</option>
+              <option value="parent">👪 Parent</option>
+              <option value="teacher">👨‍🏫 Teacher</option>
+              <option value="admin">🛠️ Admin</option>
+            </select>
+            <i data-lucide="chevron-down" width="12" height="12" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-secondary)"></i>
+          </div>
+
+          <!-- Theme Switcher -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle theme" style="margin-right:8px">
+            <i data-lucide="sun" id="themeSunIcon" width="16" height="16"></i>
+            <i data-lucide="moon" id="themeMoonIcon" width="16" height="16" style="display:none"></i>
+          </button>
+
+          <!-- Phase A: Global Exam Countdown -->
+          <div id="examCountdown" style="display:flex;align-items:center;gap:6px;background:var(--primary-50);padding:6px 12px;border-radius:20px;border:1px solid var(--primary-200);margin-right:8px">
+            <i data-lucide="calendar" width="14" height="14" style="color:var(--primary)"></i>
+            <span id="examCountdownText" style="font-size:12px;font-weight:700;color:var(--primary-dark)">-- Days Remaining</span>
+          </div>
+
+          <button class="btn btn-outline btn-sm header-ai-btn" id="aiTutorHeaderBtn">
+            <i data-lucide="bot" width="16" height="16"></i>
+            <span>Ask AI Tutor</span>
+          </button>
+          <button class="header-icon-btn" aria-label="Language">
+            <i data-lucide="globe" width="18" height="18"></i>
+          </button>
+          <span class="header-lang">EN</span>
+          <button class="header-icon-btn notif-wrap" aria-label="Notifications" id="notifBtn">
+            <i data-lucide="bell" width="18" height="18"></i>
+            <span class="notif-badge">3</span>
+          </button>
+          <a href="#/profile" class="header-user-pill">
+            <div class="header-avatar" id="headerAvatar">KM</div>
+            <div class="header-user-info">
+              <span class="header-user-name" id="headerUserName">Karan Mehta</span>
+              <span class="header-user-plan" id="headerUserPlan">Premium Pro</span>
+            </div>
+            <i data-lucide="chevron-down" width="14" height="14"></i>
+          </a>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <div class="page-content" id="pageContent">
+        <!-- Pages rendered here by router -->
+        <div class="page-loading">
+          <div class="loader"></div>
+        </div>
+      </div>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <a href="#/dashboard" class="mobile-bottom-nav-item active" data-nav="dashboard">
+          <i data-lucide="layout-dashboard" width="18" height="18"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="#/missions" class="mobile-bottom-nav-item" data-nav="missions">
+          <i data-lucide="target" width="18" height="18"></i>
+          <span>Missions</span>
+        </a>
+        <a href="#/ai-tutor" class="mobile-bottom-nav-item" data-nav="ai-tutor">
+          <i data-lucide="bot" width="18" height="18"></i>
+          <span>AI Tutor</span>
+        </a>
+        <a href="#/progress" class="mobile-bottom-nav-item" data-nav="progress">
+          <i data-lucide="activity" width="18" height="18"></i>
+          <span>Study DNA</span>
+        </a>
+        <a href="#/profile" class="mobile-bottom-nav-item" data-nav="profile">
+          <i data-lucide="user" width="18" height="18"></i>
+          <span>Profile</span>
+        </a>
+      </nav>
+
+      <!-- Floating AI Button (FAB) -->
+      <div class="floating-ai-fab" id="floatingAiFab" title="Ask AI Assistant">
+        <i data-lucide="bot" width="24" height="24"></i>
+      </div>
+    </main>
+  </div>
+
+  <!-- Command Palette Modal -->
+  <div class="command-palette-overlay" id="commandPalette">
+    <div class="command-palette">
+      <div class="command-input-wrap">
+        <i data-lucide="search" width="18" height="18"></i>
+        <input type="text" placeholder="Search anything..." id="commandInput" aria-label="Search pages, actions, and resources" />
+        <kbd>ESC</kbd>
+      </div>
+      <div class="command-results" id="commandResults">
+        <div class="command-group">
+          <div class="command-group-title">Quick Navigation</div>
+          <a href="#/" class="command-item"><i data-lucide="home" width="16" height="16"></i> Home</a>
+          <a href="#/dashboard" class="command-item"><i data-lucide="layout-dashboard" width="16" height="16"></i> Dashboard</a>
+          <a href="#/exams" class="command-item"><i data-lucide="file-text" width="16" height="16"></i> Exams Hub</a>
+          <a href="#/resources" class="command-item"><i data-lucide="book-open" width="16" height="16"></i> Study Resources</a>
+          <a href="#/colleges" class="command-item"><i data-lucide="building-2" width="16" height="16"></i> Colleges</a>
+        </div>
+        <div class="command-group">
+          <div class="command-group-title">Popular Exams</div>
+          <a href="#/exams/jee" class="command-item"><i data-lucide="atom" width="16" height="16"></i> JEE Main & Advanced</a>
+          <a href="#/exams/neet" class="command-item"><i data-lucide="heart-pulse" width="16" height="16"></i> NEET UG</a>
+          <a href="#/exams/sat" class="command-item"><i data-lucide="graduation-cap" width="16" height="16"></i> SAT</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="appFooter" role="contentinfo" aria-label="Application footer"></footer>
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+  <!-- XP Popup Container -->
+  <div id="xpPopupContainer" style="position:fixed;top:80px;right:24px;z-index:9999;display:flex;flex-direction:column;gap:8px"></div>
+  <!-- Confetti Canvas (injected by celebrations.js) -->
+
+  <script type="module" src="src/main.js?v=8.1.0"></script>
+</body>
+</html>
